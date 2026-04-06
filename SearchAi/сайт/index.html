@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Search AI — Умный поиск по вашим системам</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="auth-styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container">
+      <div class="logo">Search AI</div>
+      <button class="burger-menu" id="burgerMenu" aria-label="Меню">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <nav class="nav-menu" id="navMenu">
+        <ul>
+          <li><a href="features.html">Возможности</a></li>
+          <li><a href="benchmarks.html">Бенчмарки</a></li>
+          <li><a href="contact.html">Контакты</a></li>
+        </ul>
+        <div class="mobile-buttons">
+          
+        </div>
+      </nav>
+      <a href="chat.html" class="btn btn-outline">Попробовать бесплатно</a>
+      <div id="authContainer">
+        <a href="sign.html" class="btn btn-outline">Войти</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <h1>Находите всё. С первого раза.</h1>
+        <p><strong>Search AI</strong> — умный поиск по Notion, Jira, Confluence и другим системам, который <em>понимает контекст</em>, а не просто слова.</p>
+        <blockquote>
+          Забудьте о бесконечных вкладках и потерянных задачах. Просто спросите — и получите точный ответ, собранный из всех ваших рабочих инструментов.
+        </blockquote>
+        <a href="chat.html"" class="btn btn-primary">Попробовать бесплатно →</a>
+      </div>
+      <div class="hero-image">
+        <img src="https://i.pinimg.com/originals/de/b9/02/deb9026270ab979ac4df2a609c66e3b4.gif" alt="Интерфейс Search AI" />
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="how-it-works">
+    <div class="container text-center">
+      <h2>Как это работает?</h2>
+      <p>
+        1. <strong>Подключите</strong> ваши корпоративные системы за 5 минут.<br>
+        2. <strong>Задайте вопрос</strong> — даже если вы не знаете, где искать.<br>
+        3. <strong>Получите структурированный ответ</strong> — с источниками, цитатами и возможностью экспорта.
+      </p>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="features">
+    <div class="container text-center">
+      <h2>Почему Search AI лучше обычного поиска?</h2>
+      <div class="features-grid">
+        <div class="feature-item">
+          <div class="feature-icon">🧠</div>
+          <h3>Контекстное понимание</h3>
+          <p>Модель анализирует не только ключевые слова, но и смысл запроса — как человек.</p>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">🌐</div>
+          <h3>Единое пространство знаний</h3>
+          <p>Поиск сразу по Notion, Jira, Confluence, Gmail и другим подключённым сервисам.</p>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">📤</div>
+          <h3>Экспорт в любом формате</h3>
+          <p>Сохраняйте результаты в PDF, DOCX или TXT — для отчётов, встреч или архива.</p>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">🔍</div>
+          <h3>Глубокий анализ по запросу</h3>
+          <p>Функция <strong>Deep Research</strong> автоматически собирает, сравнивает и структурирует информацию — как лучший аналитик в вашей команде.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Metrics / Benchmarks -->
+  <section class="metrics">
+    <div class="container text-center">
+      <h2>Доверяйте результатам</h2>
+      <p>Наша модель прошла строгие бенчмарки:</p>
+      <div class="metrics-grid">
+        <div>
+          <div class="metric-value">+42%</div>
+          <div class="metric-label">точности против классических LLM</div>
+        </div>
+        <div>
+          <div class="metric-value">&lt;2 сек</div>
+          <div class="metric-label">на генерацию ответа</div>
+        </div>
+        <div>
+          <div class="metric-value">100%</div>
+          <div class="metric-label">данных под вашим контролем</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+  <section class="cta">
+    <div class="container">
+      <h2>Готовы ускорить работу всей команды?</h2>
+      <a  href="chat.html" class="btn btn-primary">Попробовать бесплатно →</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      © 2025 Search AI. Все права защищены.
+    </div>
+  </footer>
+
+  <script src="auth.js"></script>
+  <script>
+    // Бургер-меню
+    const burgerMenu = document.getElementById('burgerMenu');
+    const navMenu = document.getElementById('navMenu');
+
+    if (burgerMenu && navMenu) {
+      burgerMenu.addEventListener('click', () => {
+        burgerMenu.classList.toggle('active');
+        navMenu.classList.toggle('active');
+      });
+
+      // Закрытие меню при клике на ссылку
+      navMenu.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+          burgerMenu.classList.remove('active');
+          navMenu.classList.remove('active');
+        });
+      });
+    }
+
+    // Обновление хедера с авторизацией
+    document.addEventListener('DOMContentLoaded', () => {
+      Auth.updateHeader();
+    });
+  </script>
+
+</body>
+</html>

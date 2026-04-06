@@ -1,0 +1,76 @@
+/* Стили профиля пользователя для основных страниц */
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.user-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #0050ff, #00c4ff);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 600;
+    font-size: 16px;
+    flex-shrink: 0;
+}
+
+.user-name {
+    color: #ffffff;
+    font-weight: 500;
+    font-size: 15px;
+    white-space: nowrap;
+}
+
+.btn-logout {
+    background: transparent;
+    border: 1px solid #444;
+    color: #cccccc;
+    padding: 6px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    transition: all 0.2s;
+    flex-shrink: 0;
+}
+
+.btn-logout:hover {
+    background: #1e1e1e;
+    border-color: #666;
+    color: #ffffff;
+}
+
+.login-btn {
+    background: transparent;
+    border: 1px solid #3a3a3a;
+    color: #ffffff;
+    padding: 6px 14px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.login-btn:hover {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: #00c4ff;
+    color: #00c4ff;
+}
+
+/* Адаптивность для мобильных устройств */
+@media (max-width: 768px) {
+    .user-name {
+        display: none;
+    }
+    
+    .btn-logout {
+        padding: 6px 10px;
+    }
+}

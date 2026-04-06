@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Search AI — Чат</title>
+  <link rel="stylesheet" href="chat.css" />
+  <link rel="stylesheet" href="auth-styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+<body>
+
+  <!-- Левая панель (без изменений) -->
+  <aside class="sidebar" id="sidebar">
+    <button class="sidebar-close" id="sidebarClose" aria-label="Закрыть меню">
+      <i class="fas fa-times"></i>
+    </button>
+    <div class="sidebar-header">
+  <a href="index.html" class="logo-link">
+    <div class="logo">Search AI</div>
+  </a>
+</div>
+
+    <nav class="main-menu">
+      <ul>
+        <li><i class="fas fa-plus"></i></li>
+        <li><i class="fas fa-search"></i></li>
+        <li><i class="fas fa-book"></i></li>
+        <li><i class="fas fa-code"></i></li>
+        <li><i class="fas fa-globe"></i></li>
+        <li><i class="fas fa-robot"></i></li>
+      </ul>
+    </nav>
+
+    <div class="section projects-section"></div>
+    <div class="section chats-section"></div>
+  </aside>
+
+  <!-- Центральная область -->
+  <main class="chat-container">
+    <!-- Кнопка открытия меню для мобильных -->
+    <button class="sidebar-toggle" id="sidebarToggle" aria-label="Открыть меню">
+      <i class="fas fa-bars"></i>
+    </button>
+    
+    <!-- Верхняя панель: выбор сервиса и профиль -->
+    <header class="chat-header">
+      <div class="search-source-selector">
+        <label for="searchSource">Искать в:</label>
+        <select id="searchSource">
+          <option value="all">Все сервисы</option>
+          <option value="notion">Notion</option>
+          <option value="jira">Jira</option>
+          <option value="confluence">Confluence</option>
+          <option value="gmail">Gmail</option>
+        </select>
+      </div>
+      <div id="authContainer">
+        <a href="sign.html" class="login-btn">Войти</a>
+      </div>
+    </header>
+
+    <!-- Область сообщений -->
+    <div class="chat-messages" id="chatMessages">
+      <!-- Сообщенияь! появятся здесь --> 
+    </div>
+
+    <!-- Поле ввода (в стиле ChatGPT) -->
+    <div class="input-area">
+      <div class="input-wrapper">
+        <textarea
+          id="userInput"
+          placeholder="Задайте вопрос…"
+          rows="1"
+        ></textarea>
+        <button class="send-btn" id="sendBtn">
+          <i class="fas fa-paper-plane"></i>
+        </button>
+      </div>
+      <button class="export-btn" id="exportBtn">
+        <i class="fas fa-file-export"></i> Экспорт чата
+      </button>
+    </div>
+  </main>
+
+  <!-- Библиотеки для PDF -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+  <!-- Основной скрипт -->
+  <script src="auth.js"></script>
+  <script src="chat.js"></script>
+
+  <script>
+    // Управление боковой панелью на мобильных
+    const sidebar = document.getElementById('sidebar');
+    const sidebarToggle = document.getElementById('sidebarToggle');
+    const sidebarClose = document.getElementById('sidebarClose');
+    const overlay = document.createElement('div');
+    overlay.className = 'sidebar-overlay';
+    document.body.appendChild(overlay);
+
+    function openSidebar() {
+      sidebar.classList.add('open');
+      overlay.classList.add('active');
+    }
+
+    function closeSidebar() {
+      sidebar.classList.remove('open');
+      overlay.classList.remove('active');
+    }
+
+    if (sidebarToggle) {
+      sidebarToggle.addEventListener('click', openSidebar);
+    }
+
+    if (sidebarClose) {
+      sidebarClose.addEventListener('click', closeSidebar);
+    }
+
+    overlay.addEventListener('click', closeSidebar);
+
+    // Обновление хедера с авторизацией
+    document.addEventListener('DOMContentLoaded', () => {
+      Auth.updateHeader();
+    });
+  </script>
+</body>
+</htm

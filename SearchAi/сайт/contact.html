@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Контакты — Search AI</title>
+  <link rel="stylesheet" href="contact.css" />
+  <link rel="stylesheet" href="auth-styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <header class="header">
+    <div class="container">
+      <div class="logo">Search AI</div>
+      <button class="burger-menu" id="burgerMenu" aria-label="Меню">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <nav class="nav-menu" id="navMenu">
+        <ul>
+          <li><a href="index.html">Главная</a></li>
+          <li><a href="features.html">Возможности</a></li>
+          <li><a href="benchmarks.html">Бенчмарки</a></li>
+          <li><a href="contact.html">Контакты</a></li>
+        </ul>
+        <div class="mobile-buttons">
+          <a href="chat.html" class="btn btn-primary">Попробовать</a>
+        </div>
+      </nav>
+      <button class="btn btn-outline" onclick="window.location.href='chat.html'">Попробовать бесплатно</button>
+      <div id="authContainer">
+        <a href="sign.html">
+          <button class="btn btn-outline">Войти</button>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <section class="contact-page">
+    <div class="container text-center">
+      <h1>Свяжитесь с нами</h1>
+      <p>Готовы увидеть Search AI в действии? Напишите нам — организуем демо за 24 часа.</p>
+
+      <div class="contact-grid">
+        <div class="contact-form">
+          <form>
+            <input type="text" placeholder="Ваше имя" required />
+            <input type="email" placeholder="Ваш email" required />
+            <input type="text" placeholder="Компания" />
+            <textarea placeholder="Расскажите, как вы планируете использовать Search AI"></textarea>
+            <button type="submit" class="btn btn-primary">Отправить запрос</button>
+          </form>
+        </div>
+
+        <div class="contact-info">
+          <h3>Информация</h3>
+          <p>📧 <a href="mailto:hello@searchai.tech">hello@searchai.tech</a></p>
+          <p>📍 Москва, Россия (офис по запросу)</p>
+          <p>🕒 Ответим в течение 1 рабочего дня</p>
+
+          <h3 style="margin-top: 32px;">Для инвесторов</h3>
+          <p>📩 <a href="mailto:invest@searchai.tech">invest@searchai.tech</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      © 2025 Search AI. Все права защищены.
+    </div>
+  </footer>
+
+  <script src="auth.js"></script>
+  <script>
+    const burgerMenu = document.getElementById('burgerMenu');
+    const navMenu = document.getElementById('navMenu');
+
+    if (burgerMenu && navMenu) {
+      burgerMenu.addEventListener('click', () => {
+        burgerMenu.classList.toggle('active');
+        navMenu.classList.toggle('active');
+      });
+
+      navMenu.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+          burgerMenu.classList.remove('active');
+          navMenu.classList.remove('active');
+        });
+      });
+    }
+
+    // Обновление хедера с авторизацией
+    document.addEventListener('DOMContentLoaded', () => {
+      Auth.updateHeader();
+    });
+  </script>
+
+</body>
+</html>

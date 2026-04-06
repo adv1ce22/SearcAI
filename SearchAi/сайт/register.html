@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Регистрация | Search AI</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="register.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">Search AI</div>
+            <button class="burger-menu" id="burgerMenu" aria-label="Меню">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <nav class="nav-menu" id="navMenu">
+                <ul>
+                    <li><a href="index.html">Возможности</a></li>
+                    <li><a href="benchmarks.html">Бенчмарки</a></li>
+                    <li><a href="contact.html">Контакты</a></li>
+                </ul>
+            </nav>
+            <div class="header-buttons" id="authButtons">
+                <button class="btn btn-secondary" onclick="window.location.href='register.html'">
+                    <i class="fas fa-user-plus"></i> Регистрация
+                </button>
+                <button class="btn btn-primary" onclick="window.location.href='sign.html'">
+                    <i class="fas fa-sign-in-alt"></i> Войти
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="register-container">
+            <div class="register-header">
+                <h1>Создать аккаунт</h1>
+                <p>Заполните форму ниже, чтобы начать использовать Search AI</p>
+            </div>
+
+            <form>
+                <div class="form-group">
+                    <label for="name">Имя</label>
+                    <input type="text" id="name" class="form-control" placeholder="Ваше имя" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" class="form-control" placeholder="your@email.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Пароль</label>
+                    <input type="password" id="password" class="form-control" placeholder="••••••••" required>
+                    <div class="password-strength">
+                        <div class="password-strength-bar" id="passwordStrengthBar"></div>
+                    </div>
+                    <div class="password-strength-text" id="passwordStrengthText"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirm-password">Подтвердите пароль</label>
+                    <input type="password" id="confirm-password" class="form-control" placeholder="••••••••" required>
+                </div>
+
+                <div class="terms">
+                    <input type="checkbox" id="terms" required>
+                    <label for="terms">Я согласен с <a href="#">Условиями использования</a> и <a href="#">Политикой конфиденциальности</a></label>
+                </div>
+
+                <button type="submit" class="btn-register">
+                    <i class="fas fa-user-plus"></i> Зарегистрироваться
+                </button>
+
+                <div class="social-login">
+                    <span>или зарегистрируйтесь через</span>
+                </div>
+
+                <div class="social-buttons">
+                    <a href="#" class="social-btn" title="Регистрация с Google">
+                        <i class="fab fa-google"></i>
+                    </a>
+                    <a href="#" class="social-btn" title="Регистрация с GitHub">
+                        <i class="fab fa-github"></i>
+                    </a>
+                    <a href="#" class="social-btn" title="Регистрация с Twitter">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                </div>
+
+                <div class="login-link">
+                    Уже есть аккаунт? <a href="sign.html">Войти</a>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-links">
+            <a href="#">Условия использования</a>
+            <a href="#">Политика конфиденциальности</a>
+            <a href="#">Помощь</a>
+        </div>
+        <div class="copyright">
+            &copy; 2026 Search AI. Все права защищены.
+        </div>
+    </footer>
+
+    <script src="auth.js"></script>
+    <script>
+        // Бургер-меню
+        const burgerMenu = document.getElementById('burgerMenu');
+        const navMenu = document.getElementById('navMenu');
+
+        if (burgerMenu && navMenu) {
+            burgerMenu.addEventListener('click', () => {
+                burgerMenu.classList.toggle('active');
+                navMenu.classList.toggle('active');
+
+                const spans = burgerMenu.querySelectorAll('span');
+                if (burgerMenu.classList.contains('active')) {
+                    spans[0].style.transform = 'rotate(45deg) translate(7px, 7px)';
+                    spans[1].style.opacity = '0';
+                    spans[2].style.transform = 'rotate(-45deg) translate(7px, -7px)';
+                } else {
+                    spans[0].style.transform = 'none';
+                    spans[1].style.opacity = '1';
+                    spans[2].style.transform = 'none';
+                }
+            });
+
+            navMenu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    burgerMenu.classList.remove('active');
+                    navMenu.classList.remove('active');
+                    const spans = burgerMenu.querySelectorAll('span');
+                    spans[0].style.transform = 'none';
+                    spans[1].style.opacity = '1';
+                    spans[2].style.transform = 'none';
+                });
+            });
+        }
+
+        // Проверка сложности пароля
+        const passwordInput = document.getElementById('password');
+        const strengthBar = document.getElementById('passwordStrengthBar');
+        const strengthText = document.getElementById('passwordStrengthText');
+
+        passwordInput.addEventListener('input', () => {
+            const password = passwordInput.value;
+            let strength = 0;
+            let text = '';
+            let color = '';
+
+            if (password.length >= 8) strength++;
+            if (password.length >= 12) strength++;
+            if (/[a-z]/.test(password) && /[A-Z]/.test(password)) strength++;
+            if (/\d/.test(password)) strength++;
+            if (/[!@#$%^&*(),.?":{}|<>]/.test(password)) strength++;
+
+            if (password.length === 0) {
+                text = '';
+                color = 'transparent';
+            } else if (strength <= 2) {
+                text = 'Слабый пароль';
+                color = '#dc3545';
+            } else if (strength <= 3) {
+                text = 'Средний пароль';
+                color = '#ffc107';
+            } else if (strength <= 4) {
+                text = 'Хороший пароль';
+                color = '#28a745';
+            } else {
+                text = 'Отличный пароль';
+                color = '#17a2b8';
+            }
+
+            strengthBar.style.width = `${(strength / 5) * 100}%`;
+            strengthBar.style.backgroundColor = color;
+            strengthText.textContent = text;
+            strengthText.style.color = color;
+        });
+
+        // Проверка совпадения паролей
+        const confirmPasswordInput = document.getElementById('confirm-password');
+        
+        confirmPasswordInput.addEventListener('input', () => {
+            if (confirmPasswordInput.value !== passwordInput.value) {
+                confirmPasswordInput.style.borderColor = '#dc3545';
+                confirmPasswordInput.style.boxShadow = '0 0 0 3px rgba(220, 53, 69, 0.2)';
+            } else if (confirmPasswordInput.value.length > 0) {
+                confirmPasswordInput.style.borderColor = '#28a745';
+                confirmPasswordInput.style.boxShadow = '0 0 0 3px rgba(40, 167, 69, 0.2)';
+            } else {
+                confirmPasswordInput.style.borderColor = '';
+                confirmPasswordInput.style.boxShadow = '';
+            }
+        });
+
+        // Обработка формы регистрации
+        document.querySelector('form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirm-password').value;
+            const terms = document.getElementById('terms').checked;
+
+            if (password !== confirmPassword) {
+                alert('Пароли не совпадают');
+                return;
+            }
+
+            if (!terms) {
+                alert('Необходимо согласиться с условиями использования');
+                return;
+            }
+
+            const result = Auth.register(name, email, password);
+            
+            if (result.success) {
+                window.location.href = 'index.html';
+            } else {
+                alert(result.message);
+            }
+        });
+
+        // Анимация кнопок
+        document.addEventListener('DOMContentLoaded', function() {
+            const buttons = document.querySelectorAll('.btn, .social-btn, .login-link a');
+            buttons.forEach(button => {
+                button.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-2px)';
+                });
+                button.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                });
+            });
+        });
+    </script>
+</body>
+</html>

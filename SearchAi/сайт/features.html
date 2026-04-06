@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Возможности — Search AI</title>
+  <link rel="stylesheet" href="features.css" />
+  <link rel="stylesheet" href="auth-styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <header class="header">
+    <div class="container">
+      <div class="logo">Search AI</div>
+      <button class="burger-menu" id="burgerMenu" aria-label="Меню">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <nav class="nav-menu" id="navMenu">
+        <ul>
+          <li><a href="index.html">Главная</a></li>
+          <li><a href="features.html">Возможности</a></li>
+          <li><a href="benchmarks.html">Бенчмарки</a></li>
+          <li><a href="contact.html">Контакты</a></li>
+        </ul>
+        <div class="mobile-buttons">
+          <a href="chat.html" class="btn btn-primary">Попробовать</a>
+        </div>
+      </nav>
+      <a href="chat.html">
+      <button class="btn btn-outline">Попробовать бесплатно</button>
+    </a>
+      <div id="authContainer">
+        <a href="sign.html">
+          <button class="btn btn-outline">Войти</button>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <section class="features-page">
+    <div class="container text-center">
+      <h1>Возможности Search AI</h1>
+      <p>Мощные инструменты для корпоративного поиска, анализа и экспорта данных</p>
+
+      <div class="feature-detail">
+        <h3>Контекстный поиск по системам</h3>
+        <p>Search AI интегрируется с Notion, Jira, Confluence, Gmail и другими платформами, объединяя их в единое пространство знаний. Вы задаёте вопрос — мы находим ответ, даже если он разбросан по разным сервисам.</p>
+        <img src="https://via.placeholder.com/800x400/1e1e2e/00c4ff?text=Multi-Source+Search" alt="Поиск по нескольким источникам">
+      </div>
+
+      <div class="feature-detail">
+        <h3>Deep Research</h3>
+        <p>Режим глубокого анализа автоматически собирает данные, строит логические цепочки, выявляет противоречия и формирует структурированный отчёт — как будто вы привлекли аналитика на полный день.</p>
+        <img src="https://via.placeholder.com/800x400/1e1e2e/00c4ff?text=Deep+Research+Report" alt="Отчёт Deep Research">
+      </div>
+
+      <div class="feature-detail">
+        <h3>Экспорт в любом формате</h3>
+        <p>Результаты можно сохранить в PDF, DOCX, TXT или Markdown. Подходит для отчётов, внутренних документов, аудитов и архивации. Все ссылки и источники сохраняются автоматически.</p>
+        <img src="https://via.placeholder.com/800x400/1e1e2e/00c4ff?text=Export+Options" alt="Экспорт в PDF/DOCX/TXT">
+      </div>
+
+      <div class="feature-detail">
+        <h3>Полный контроль над данными</h3>
+        <p>Ваши данные никогда не покидают вашу инфраструктуру. Мы не обучаемся на ваших запросах. Всё обрабатывается локально или в вашем VPC.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      © 2025 Search AI. Все права защищены.
+    </div>
+  </footer>
+
+  <script src="auth.js"></script>
+  <script>
+    const burgerMenu = document.getElementById('burgerMenu');
+    const navMenu = document.getElementById('navMenu');
+
+    if (burgerMenu && navMenu) {
+      burgerMenu.addEventListener('click', () => {
+        burgerMenu.classList.toggle('active');
+        navMenu.classList.toggle('active');
+      });
+
+      navMenu.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+          burgerMenu.classList.remove('active');
+          navMenu.classList.remove('active');
+        });
+      });
+    }
+
+    // Обновление хедера с авторизацией
+    document.addEventListener('DOMContentLoaded', () => {
+      Auth.updateHeader();
+    });
+  </script>
+
+</body>
+</html>
